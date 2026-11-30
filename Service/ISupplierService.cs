@@ -7,9 +7,9 @@ namespace InventoryHub.Service
 {
     public interface ISupplierService
     {
-        public List<SupplierDTO> GetAllSupplier();
-        public Supplier GetSupplierById(Guid SupplierId);
+        public Task<List<SupplierDTO>> GetAllSupplier();
+        public Task<Supplier?> GetSupplierById(Guid SupplierId);
 
-        public ActionResult<SupplierDTO> CreateSupplier(CreateSupplierDTO SupplierData);
+        public Task<SupplierDTO> CreateSupplier(CreateSupplierDTO SupplierData);
     }
 }

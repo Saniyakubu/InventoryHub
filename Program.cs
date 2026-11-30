@@ -1,4 +1,5 @@
 using InventoryHub.Model;
+using InventoryHub.Service;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -11,8 +12,8 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var DbConnectingString = builder.Configuration.GetConnectionString("DefaultConnectionString");
-
 builder.Services.AddDbContext<InventoryDbContext>(option => option.UseSqlServer(DbConnectingString));
+builder.Services.AddScoped<ISupplierService, SupplierService>();
 
 var app = builder.Build();
 

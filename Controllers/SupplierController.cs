@@ -1,26 +1,26 @@
-﻿using InventoryHub.Model;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.HttpResults;
+﻿using InventoryHub.DTO;
+using InventoryHub.Model;
+using InventoryHub.Service;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.VisualBasic;
 
 namespace InventoryHub.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class SupplierController(InventoryDbContext _context) : ControllerBase
+    public class SupplierController(ISupplierService _context) : ControllerBase
     {
         [HttpGet]
-        public async Task<ActionResult<List<Supplier>>> GetAllSupplier()
+        public async Task<ActionResult<List<Supplier>>> GetAll()
         {
-            return Ok(await _context.Suppliers.ToListAsync());
+            var allSuppliers = await _context.GetAllSupplier();
+
+            return Ok(allSuppliers);
         }
 
         [HttpGet("{SupplierId}")]
-        public async Task<ActionResult<List<Supplier>>> GetSupplierById(Guid SupplierId)
+        public async Task<ActionResult<List<Supplier>>> GetById(Guid SupplierId)
         {
-            var supplier = await _context.Suppliers.FindAsync(SupplierId);
+            var supplier = await _context.GetSupplierById(SupplierId);
 
             if (supplier == null) return NotFound();
 
@@ -30,30 +30,18 @@ namespace InventoryHub.Controllers
 
         [HttpPost]
 
-        public async Task<ActionResult<Supplier>> CreateSupplier(Supplier SupplierData)
+        [HttpPost]
+        public async Task<IActionResult> CreateSupplier(CreateSupplierDTO supplierData)
         {
-            var supplierEmail = await _context.Suppliers.FirstOrDefaultAsync(s => s.Email == SupplierData.Email);
-            var supplierId = await _context.Suppliers.FindAsync(SupplierData.Id);
+            var newSupplier = await _context.CreateSupplier(supplierData);
 
+            if (newSupplier is null)
+                return Conflict(new { message = "Supplier already exists" });
 
-            if (supplierId is not null) return Conflict(new { success = false, message = "supllier already exist" });
-            if (supplierEmail is not null) return Conflict(new {success = false, message = "this supplier email already exist"});
-
-
-            var NewSupplier = new Supplier
-            {
-                Id = SupplierData.Id,
-                Name = SupplierData.Name,
-                Email = SupplierData.Email,
-                Address = SupplierData.Address,
-                PhoneNumber = SupplierData.PhoneNumber,
-
-            };
-
-            _context.Suppliers.Add(NewSupplier);
-            await _context.SaveChangesAsync();
-
-            return CreatedAtAction(nameof(GetSupplierById), new { supplierId = NewSupplier.Id }, new { message = "Supplier Created", status = 201, Supplier = NewSupplier });
+            return CreatedAtAction(
+                nameof(GetById),
+                new { supplierId = newSupplier.Id },
+                new { message = "Supplier created", data = newSupplier });
         }
 
 
