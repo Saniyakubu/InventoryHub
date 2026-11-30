@@ -27,11 +27,8 @@ namespace InventoryHub.Controllers
             return Ok(supplier);
         }
 
-
         [HttpPost]
-
-        [HttpPost]
-        public async Task<IActionResult> CreateSupplier(CreateSupplierDTO supplierData)
+        public async Task<IActionResult> Create(CreateSupplierDTO supplierData)
         {
             var newSupplier = await _context.CreateSupplier(supplierData);
 
