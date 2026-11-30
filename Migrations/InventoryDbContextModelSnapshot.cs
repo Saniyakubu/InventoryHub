@@ -16,7 +16,7 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261130100446_InitialCreate";
+    public override string LastMigrationId => "20261130113254_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -29,11 +29,9 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("InventoryHub.Model.Category", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
-
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                    .HasColumnType("uniqueidentifier");
 
                 b.Property<string>("Description")
                     .HasColumnType("nvarchar(max)");
@@ -49,16 +47,15 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("InventoryHub.Model.Product", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("uniqueidentifier");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
-
-                b.Property<int>("CategoryId")
-                    .HasColumnType("int");
+                b.Property<Guid>("CategoryId")
+                    .HasColumnType("uniqueidentifier");
 
                 b.Property<decimal>("CostPrice")
+                    .HasPrecision(18, 2)
                     .HasColumnType("decimal(18,2)");
 
                 b.Property<DateTime>("CreatedAt")
@@ -75,6 +72,7 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<decimal>("Price")
+                    .HasPrecision(18, 2)
                     .HasColumnType("decimal(18,2)");
 
                 b.Property<int>("QuantityInStock")
@@ -84,8 +82,8 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.Property<int>("SupplierId")
-                    .HasColumnType("int");
+                b.Property<Guid>("SupplierId")
+                    .HasColumnType("uniqueidentifier");
 
                 b.Property<DateTime?>("UpdatedAt")
                     .HasColumnType("datetime2");
@@ -101,11 +99,9 @@ partial class InventoryDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("InventoryHub.Model.Supplier", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
-
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                    .HasColumnType("uniqueidentifier");
 
                 b.Property<string>("Address")
                     .HasColumnType("nvarchar(max)");

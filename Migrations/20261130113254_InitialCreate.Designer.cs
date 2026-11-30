@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace InventoryHub.Migrations;
 
 [DbContext(typeof(InventoryDbContext))]
-[Migration("20261130100446_InitialCreate")]
-partial class _20261130100446_InitialCreate
+[Migration("20261130113254_InitialCreate")]
+partial class _20261130113254_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,11 +27,9 @@ partial class _20261130100446_InitialCreate
 
         modelBuilder.Entity("InventoryHub.Model.Category", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
-
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                    .HasColumnType("uniqueidentifier");
 
                 b.Property<string>("Description")
                     .HasColumnType("nvarchar(max)");
@@ -47,16 +45,15 @@ partial class _20261130100446_InitialCreate
 
         modelBuilder.Entity("InventoryHub.Model.Product", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("uniqueidentifier");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
-
-                b.Property<int>("CategoryId")
-                    .HasColumnType("int");
+                b.Property<Guid>("CategoryId")
+                    .HasColumnType("uniqueidentifier");
 
                 b.Property<decimal>("CostPrice")
+                    .HasPrecision(18, 2)
                     .HasColumnType("decimal(18,2)");
 
                 b.Property<DateTime>("CreatedAt")
@@ -73,6 +70,7 @@ partial class _20261130100446_InitialCreate
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<decimal>("Price")
+                    .HasPrecision(18, 2)
                     .HasColumnType("decimal(18,2)");
 
                 b.Property<int>("QuantityInStock")
@@ -82,8 +80,8 @@ partial class _20261130100446_InitialCreate
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.Property<int>("SupplierId")
-                    .HasColumnType("int");
+                b.Property<Guid>("SupplierId")
+                    .HasColumnType("uniqueidentifier");
 
                 b.Property<DateTime?>("UpdatedAt")
                     .HasColumnType("datetime2");
@@ -99,11 +97,9 @@ partial class _20261130100446_InitialCreate
 
         modelBuilder.Entity("InventoryHub.Model.Supplier", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
-
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                    .HasColumnType("uniqueidentifier");
 
                 b.Property<string>("Address")
                     .HasColumnType("nvarchar(max)");

@@ -7,7 +7,7 @@
     //]
     public class Category
     {
-        public int Id { set; get; }
+        public Guid Id { set; get; } = Guid.NewGuid();
         public string Name { set; get; } = string.Empty;
         public string? Description { set; get; }
 

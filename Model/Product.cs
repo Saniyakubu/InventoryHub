@@ -1,4 +1,6 @@
-﻿namespace InventoryHub.Model
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace InventoryHub.Model
 {
     //[
     //    {
@@ -27,19 +29,21 @@
 
     public class Product
     {
-        public int Id { set; get; }
+        public Guid Id { set; get; } = Guid.NewGuid();
         public string Name { set; get; } = string.Empty;
         public string Sku { set; get; } = string.Empty;
 
         public string? Description { set; get; }
 
+        [Precision(18, 2)]
         public decimal Price { set; get; }
 
+        [Precision(18, 2)]
         public decimal CostPrice { set; get; }
         public int QuantityInStock { set; get; } 
-        public int CategoryId { set; get; }
+        public Guid CategoryId { set; get; }
 
-        public int SupplierId { set; get; }
+        public Guid SupplierId { set; get; }
         public bool IsDeleted { set; get; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

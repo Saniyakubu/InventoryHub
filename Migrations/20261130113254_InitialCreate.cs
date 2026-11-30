@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace InventoryHub.Migrations;
 
 /// <inheritdoc />
-public partial class _20261130100446_InitialCreate : Migration
+public partial class _20261130113254_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -15,8 +15,7 @@ public partial class _20261130100446_InitialCreate : Migration
             name: "Categories",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("SqlServer:Identity", "1, 1"),
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: true)
             },
@@ -29,8 +28,7 @@ public partial class _20261130100446_InitialCreate : Migration
             name: "Suppliers",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("SqlServer:Identity", "1, 1"),
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Address = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -45,16 +43,15 @@ public partial class _20261130100446_InitialCreate : Migration
             name: "Products",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("SqlServer:Identity", "1, 1"),
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Sku = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                Price = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                CostPrice = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                Price = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                CostPrice = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
                 QuantityInStock = table.Column<int>(type: "int", nullable: false),
-                CategoryId = table.Column<int>(type: "int", nullable: false),
-                SupplierId = table.Column<int>(type: "int", nullable: false),
+                CategoryId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                SupplierId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                 CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                 UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
